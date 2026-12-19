@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Albo d'Oro · Torneo di Padel dei 5</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎾</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --campo: #1f5aa6;
+      --campo-scuro: #163f78;
+      --linea: rgba(255, 255, 255, 0.18);
+      --palla: #e4ff3a;
+      --inchiostro: #14213d;
+      --carta: #fffdf5;
+      --oro: #ffc533;
+      --rosso: #ff5d5d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", system-ui, sans-serif;
+      color: var(--inchiostro);
+      background-color: var(--campo);
+      /* linee del campo */
+      background-image:
+        linear-gradient(var(--linea) 2px, transparent 2px),
+        linear-gradient(90deg, var(--linea) 2px, transparent 2px);
+      background-size: 100% 50vh, 50% 100%;
+      background-position: 0 0, 0 0;
+      min-height: 100vh;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    h1, h2, h3, .bungee { font-family: "Bungee", "Nunito", sans-serif; font-weight: 400; }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      text-align: center;
+      color: white;
+      padding: 48px 20px 24px;
+    }
+    .hero .palla {
+      font-size: 64px;
+      display: inline-block;
+      animation: rimbalzo 1.2s ease-in-out infinite;
+    }
+    .hero h1 {
+      font-size: clamp(42px, 9vw, 84px);
+      margin: 8px 0 4px;
+      color: var(--palla);
+      text-shadow: 4px 4px 0 var(--inchiostro);
+      letter-spacing: 1px;
+    }
+    .hero .sub {
+      font-size: clamp(16px, 2.6vw, 20px);
+      margin: 0;
+      opacity: 0.95;
+    }
+    @keyframes rimbalzo {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-22px) rotate(180deg); }
+    }
+
+    /* ---------- CARD GENERICA ---------- */
+    .card {
+      background: var(--carta);
+      border: 3px solid var(--inchiostro);
+      border-radius: 18px;
+      box-shadow: 6px 6px 0 var(--inchiostro);
+    }
+
+    section { margin-top: 44px; }
+
+    .titolo-sezione {
+      color: white;
+      font-size: clamp(22px, 4vw, 30px);
+      margin: 0 0 16px;
+      text-shadow: 3px 3px 0 var(--inchiostro);
+    }
+
+    /* ---------- CAMPIONE IN CARICA ---------- */
+    .campione {
+      position: relative;
+      text-align: center;
+      padding: 36px 20px 28px;
+      background:
+        radial-gradient(circle at 50% 0%, #fff6cc 0%, var(--carta) 60%);
+      overflow: hidden;
+    }
+    .campione .corona {
+      font-size: 56px;
+      display: inline-block;
+      animation: dondola 2.4s ease-in-out infinite;
+    }
+    @keyframes dondola {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(8deg); }
+    }
+    .campione .etichetta {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 900;
+      margin: 6px 0 0;
+      font-size: 14px;
+    }
+    .campione h2 {
+      font-size: clamp(48px, 12vw, 96px);
+      margin: 4px 0;
+      color: var(--oro);
+      text-shadow: 4px 4px 0 var(--inchiostro);
+      -webkit-text-stroke: 2px var(--inchiostro);
+    }
+    .campione .meta { margin: 0 0 18px; font-size: 17px; }
+
+    .bottone {
+      font-family: "Nunito", sans-serif;
+      font-weight: 900;
+      font-size: 16px;
+      background: var(--palla);
+      color: var(--inchiostro);
+      border: 3px solid var(--inchiostro);
+      border-radius: 999px;
+      padding: 10px 20px;
+      box-shadow: 4px 4px 0 var(--inchiostro);
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .bottone:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--inchiostro); }
+    .bottone:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--inchiostro); }
+
+    /* ---------- BACHECA ---------- */
+    .griglia {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 18px;
+    }
+    .giocatore {
+      padding: 18px 14px 16px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s;
+      user-select: none;
+    }
+    .giocatore:hover { transform: translateY(-4px) rotate(-1deg); }
+    .giocatore.scuoti { animation: scuoti 0.4s; }
+    @keyframes scuoti {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(-4deg); }
+      75% { transform: rotate(4deg); }
+    }
+    .posizione {
+      position: absolute;
+      top: -14px;
+      left: -10px;
+      background: var(--inchiostro);
+      color: var(--palla);
+      font-family: "Bungee", sans-serif;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 14px;
+    }
+    .badge-carica {
+      position: absolute;
+      top: -14px;
+      right: -8px;
+      background: var(--oro);
+      border: 2px solid var(--inchiostro);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid var(--inchiostro);
+      margin: 6px auto 8px;
+      display: grid;
+      place-items: center;
+      font-family: "Bungee", sans-serif;
+      font-size: 26px;
+      color: white;
+      text-shadow: 2px 2px 0 var(--inchiostro);
+    }
+    .giocatore h3 { margin: 0; font-size: 22px; }
+    .trofei { font-size: 26px; min-height: 36px; margin: 6px 0 2px; letter-spacing: 2px; }
+    .trofei.vuoto { font-size: 15px; opacity: 0.55; font-weight: 700; line-height: 36px; letter-spacing: 0; }
+    .conteggio { font-weight: 900; font-size: 15px; margin: 0; }
+    .sfotto {
+      font-size: 14px;
+      font-style: italic;
+      margin: 10px 0 0;
+      min-height: 40px;
+      opacity: 0.85;
+    }
+    .suggerimento { color: white; text-align: center; opacity: 0.85; font-size: 14px; margin-top: 14px; }
+
+    /* ---------- ALBO (timeline) ---------- */
+    .albo {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .edizione {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+    }
+    .edizione .numero {
+      flex: 0 0 auto;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--palla);
+      border: 3px solid var(--inchiostro);
+      display: grid;
+      place-items: center;
+      font-family: "Bungee", sans-serif;
+      font-size: 22px;
+    }
+    .edizione .dettagli { flex: 1; }
+    .edizione .vincitore { font-family: "Bungee", sans-serif; font-size: 22px; margin: 0; }
+    .edizione .data { font-size: 14px; opacity: 0.7; margin: 2px 0 0; font-weight: 700; }
+    .edizione .nota { margin: 6px 0 0; font-size: 15px; }
+    .edizione .coppa { font-size: 36px; }
+
+    /* ---------- STATISTICHE ---------- */
+    .statistiche {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+    }
+    .stat { padding: 18px; }
+    .stat .valore { font-family: "Bungee", sans-serif; font-size: 34px; margin: 0; color: var(--campo); }
+    .stat .descr { margin: 4px 0 0; font-weight: 700; }
+    .stat .commento { margin: 6px 0 0; font-size: 14px; font-style: italic; opacity: 0.75; }
+
+    /* ---------- CLUB ZERO TITOLI ---------- */
+    .club {
+      padding: 24px 20px;
+      text-align: center;
+      background: repeating-linear-gradient(-45deg, #fff1f1, #fff1f1 14px, var(--carta) 14px, var(--carta) 28px);
+    }
+    .club .membri { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0; }
+    .club .membro {
+      background: white;
+      border: 3px solid var(--inchiostro);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-weight: 900;
+      font-size: 18px;
+    }
+    .club p { margin: 0; }
+    .club .regola { font-size: 14px; opacity: 0.7; margin-top: 8px; }
+
+    footer {
+      text-align: center;
+      color: white;
+      opacity: 0.85;
+      font-size: 14px;
+      margin-top: 50px;
+    }
+
+    #coriandoli {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero .palla, .campione .corona { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="coriandoli"></canvas>
+
+  <header class="hero">
+    <div class="palla">🎾</div>
+    <h1>Albo d'Oro</h1>
+    <p class="sub">Torneo di Padel dei 5 · dove l'amicizia finisce a ogni cambio squadra</p>
+  </header>
+
+  <main>
+    <section class="card campione" aria-live="polite">
+      <div class="corona">👑</div>
+      <p class="etichetta">Campione in carica</p>
+      <h2 id="nome-campione">—</h2>
+      <p class="meta" id="meta-campione"></p>
+      <button class="bottone" id="festeggia">🎉 Festeggia (se proprio devi)</button>
+    </section>
+
+    <section>
+      <h2 class="titolo-sezione">🏆 Bacheca dei trofei</h2>
+      <div class="griglia" id="bacheca"></div>
+      <p class="suggerimento">👆 Clicca su un giocatore per uno sfottò fresco</p>
+    </section>
+
+    <section>
+      <h2 class="titolo-sezione">📜 Tutte le edizioni</h2>
+      <ol class="albo" id="albo"></ol>
+    </section>
+
+    <section>
+      <h2 class="titolo-sezione">📊 Statistiche inutili</h2>
+      <div class="statistiche" id="statistiche"></div>
+    </section>
+
+    <section id="sezione-club">
+      <h2 class="titolo-sezione">😢 Club degli Zero Titoli</h2>
+      <div class="card club">
+        <p>Membri attuali:</p>
+        <div class="membri" id="membri-club"></div>
+        <p class="regola">Iscrizione gratuita e automatica. L'uscita, invece, bisogna sudarsela.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p id="aggiornato"></p>
+      <p>Ogni riferimento a fatti o persone è puramente voluto.</p>
+    </footer>
+  </main>
+
+  <script src="dati.js"></script>
+  <script>
+    // ---------- frasi ----------
+    const SFOTTO_ZERO = [
+      "Il trofeo l'ha visto solo in foto.",
+      "Specialista mondiale del \"la prossima volta\".",
+      "Palmarès: un post-it bianco.",
+      "Partecipa per il fair play. E per il terzo tempo.",
+      "Detentore del record di \"quasi\".",
+      "Dice che non gli interessa vincere. Certo.",
+      "Ha più scuse che punti.",
+      "Fortissimo… nel riscaldamento.",
+      "La racchetta è nuova. Il risultato no.",
+      "Il suo momento arriverà. Forse.",
+    ];
+    const SFOTTO_VINCENTE = [
+      "Ha già iniziato a tirarsela.",
+      "Una vittoria, mille racconti.",
+      "Lo ricorda a ogni cena. A ogni. Cena.",
+      "Ha fatto incorniciare il risultato.",
+      "Ormai parla di sé in terza persona.",
+      "Fortuna? Lui dice \"talento\".",
+      "Ha chiesto di essere chiamato \"Campione\". Gli diciamo di no.",
+    ];
+    const SFOTTO_CAMPIONE = [
+      "Gode del suo regno. Finché dura.",
+      "Indossa la corona anche per andare a fare la spesa.",
+      "Si sente già il Nadal del padel.",
+      "Il trono è caldo, ma non comodo per sempre.",
+    ];
+    const SFOTTO_DOMINATORE = [
+      "Sta diventando noioso. Qualcuno lo fermi.",
+      "Ha bisogno di una bacheca più grande.",
+      "Dinastia in corso. Ribellatevi.",
+    ];
+
+    const COLORI = ["#ff5d5d", "#2bb673", "#ff9f1c", "#8e5cf7", "#00a6d6", "#e94f9c", "#5c6bc0"];
+
+    const caso = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+    function formattaData(s) {
+      if (!s) return "data persa nella nebbia 🌫️";
+      const d = new Date(s + "T12:00:00");
+      return d.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+    }
+
+    // ---------- calcoli ----------
+    const edizioni = [...EDIZIONI].sort((a, b) => a.numero - b.numero);
+    const ultima = edizioni[edizioni.length - 1];
+
+    const vittorie = Object.fromEntries(GIOCATORI.map((g) => [g, 0]));
+    edizioni.forEach((e) => { vittorie[e.vincitore] = (vittorie[e.vincitore] || 0) + 1; });
+
+    const maxVittorie = Math.max(...Object.values(vittorie));
+
+    function fraseFor(nome) {
+      const v = vittorie[nome];
+      if (v === 0) return caso(SFOTTO_ZERO);
+      if (ultima && ultima.vincitore === nome) return caso(SFOTTO_CAMPIONE.concat(v >= 3 ? SFOTTO_DOMINATORE : []));
+      if (v >= 3 && v === maxVittorie) return caso(SFOTTO_DOMINATORE);
+      return caso(SFOTTO_VINCENTE);
+    }
+
+    // ---------- campione in carica ----------
+    if (ultima) {
+      document.getElementById("nome-campione").textContent = ultima.vincitore;
+      const t = vittorie[ultima.vincitore];
+      document.getElementById("meta-campione").textContent =
+        `Edizione #${ultima.numero} · ${formattaData(ultima.data)} · ${t} ${t === 1 ? "titolo" : "titoli"} in carriera`;
+    }
+
+    // ---------- bacheca ----------
+    const classifica = GIOCATORI
+      .map((nome, i) => ({ nome, v: vittorie[nome], colore: COLORI[i % COLORI.length] }))
+      .sort((a, b) => b.v - a.v);
+
+    const bacheca = document.getElementById("bacheca");
+    let pos = 0, prec = null;
+    classifica.forEach((g, i) => {
+      if (g.v !== prec) { pos = i + 1; prec = g.v; }
+      const card = document.createElement("div");
+      card.className = "card giocatore";
+      card.innerHTML = `
+        <span class="posizione">${pos}°</span>
+        ${ultima && ultima.vincitore === g.nome ? '<span class="badge-carica">👑 in carica</span>' : ""}
+        <div class="avatar" style="background:${g.colore}">${g.nome.slice(0, 2).toUpperCase()}</div>
+        <h3>${g.nome}</h3>
+        <div class="trofei ${g.v ? "" : "vuoto"}">${g.v ? "🏆".repeat(g.v) : "bacheca vuota"}</div>
+        <p class="conteggio">${g.v} ${g.v === 1 ? "titolo" : "titoli"}</p>
+        <p class="sfotto">${fraseFor(g.nome)}</p>
+      `;
+      card.addEventListener("click", () => {
+        const p = card.querySelector(".sfotto");
+        let nuova;
+        do { nuova = fraseFor(g.nome); } while (nuova === p.textContent && Math.random() < 0.9);
+        p.textContent = nuova;
+        card.classList.remove("scuoti");
+        void card.offsetWidth;
+        card.classList.add("scuoti");
+      });
+      bacheca.appendChild(card);
+    });
+
+    // ---------- albo ----------
+    const albo = document.getElementById("albo");
+    [...edizioni].reverse().forEach((e) => {
+      const li = document.createElement("li");
+      li.className = "card edizione";
+      li.innerHTML = `
+        <div class="numero">#${e.numero}</div>
+        <div class="dettagli">
+          <p class="vincitore">${e.vincitore}</p>
+          <p class="data">${formattaData(e.data)}</p>
+          ${e.nota ? `<p class="nota">${e.nota}</p>` : ""}
+        </div>
+        <div class="coppa">${e === ultima ? "👑" : "🏆"}</div>
+      `;
+      albo.appendChild(li);
+    });
+
+    // ---------- statistiche ----------
+    const campioniDiversi = new Set(edizioni.map((e) => e.vincitore)).size;
+    const aSecco = GIOCATORI.filter((g) => vittorie[g] === 0);
+    const piuTitolati = GIOCATORI.filter((g) => vittorie[g] === maxVittorie && maxVittorie > 0);
+
+    let serieMax = 0, serie = 0, chiSerie = "";
+    edizioni.forEach((e, i) => {
+      serie = i > 0 && edizioni[i - 1].vincitore === e.vincitore ? serie + 1 : 1;
+      if (serie > serieMax) { serieMax = serie; chiSerie = e.vincitore; }
+    });
+
+    const statistiche = [
+      {
+        valore: edizioni.length,
+        descr: "Edizioni disputate",
+        commento: "Più delle volte che qualcuno ha ammesso di aver sbagliato un colpo.",
+      },
+      {
+        valore: `${campioniDiversi}/${GIOCATORI.length}`,
+        descr: "Campioni diversi",
+        commento: campioniDiversi === edizioni.length
+          ? "Mai lo stesso vincitore: democrazia totale (per ora)."
+          : "Qualcuno si sta abituando troppo.",
+      },
+      {
+        valore: piuTitolati.length > 1 ? "Pari" : (piuTitolati[0] || "—"),
+        descr: "Il più titolato",
+        commento: piuTitolati.length > 1
+          ? `${piuTitolati.join(" e ")} a pari merito. Tensione alle stelle.`
+          : `${maxVittorie} ${maxVittorie === 1 ? "titolo" : "titoli"}. Non ditelo troppo forte.`,
+      },
+      {
+        valore: serieMax > 1 ? `${serieMax} di fila` : "0 bis",
+        descr: "Vittorie consecutive",
+        commento: serieMax > 1
+          ? `Record di ${chiSerie}. Qualcuno lo fermi.`
+          : "Nessuno ha mai fatto il bis. Il trono scotta.",
+      },
+    ];
+
+    document.getElementById("statistiche").innerHTML = statistiche.map((s) => `
+      <div class="card stat">
+        <p class="valore">${s.valore}</p>
+        <p class="descr">${s.descr}</p>
+        <p class="commento">${s.commento}</p>
+      </div>
+    `).join("");
+
+    // ---------- club zero titoli ----------
+    if (aSecco.length) {
+      document.getElementById("membri-club").innerHTML =
+        aSecco.map((g) => `<span class="membro">🥄 ${g}</span>`).join("");
+    } else {
+      document.getElementById("sezione-club").querySelector(".club").innerHTML =
+        "<p><strong>Il club è stato sciolto!</strong> Tutti hanno vinto almeno una volta. Incredibile.</p>";
+    }
+
+    document.getElementById("aggiornato").textContent =
+      ultima ? `Aggiornato all'edizione #${ultima.numero}` : "Nessuna edizione ancora disputata";
+
+    // ---------- coriandoli ----------
+    const canvas = document.getElementById("coriandoli");
+    const ctx = canvas.getContext("2d");
+    let pezzi = [], animando = false;
+
+    function ridimensiona() { canvas.width = innerWidth; canvas.height = innerHeight; }
+    addEventListener("resize", ridimensiona);
+    ridimensiona();
+
+    function lanciaCoriandoli() {
+      const colori = ["#e4ff3a", "#ffc533", "#ff5d5d", "#2bb673", "#ffffff", "#00a6d6"];
+      for (let i = 0; i < 180; i++) {
+        pezzi.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+          y: canvas.height / 3,
+          vx: (Math.random() - 0.5) * 16,
+          vy: Math.random() * -14 - 4,
+          r: Math.random() * 6 + 4,
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.3,
+          colore: caso(colori),
+          palla: Math.random() < 0.08,
+        });
+      }
+      if (!animando) { animando = true; requestAnimationFrame(anima); }
+    }
+
+    function anima() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pezzi.forEach((p) => {
+        p.vy += 0.35; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        if (p.palla) {
+          ctx.font = "22px serif";
+          ctx.fillText("🎾", -11, 8);
+        } else {
+          ctx.fillStyle = p.colore;
+          ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2);
+        }
+        ctx.restore();
+      });
+      pezzi = pezzi.filter((p) => p.y < canvas.height + 40);
+      if (pezzi.length) requestAnimationFrame(anima);
+      else { animando = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+    }
+
+    const bottone = document.getElementById("festeggia");
+    const testiBottone = [
+      "🎉 Ancora? Ok…",
+      "🎉 Basta, ha capito",
+      "🎉 Ok, ora stai esagerando",
+      "🎉 Festeggia (se proprio devi)",
+    ];
+    let clic = 0;
+    bottone.addEventListener("click", () => {
+      lanciaCoriandoli();
+      bottone.textContent = testiBottone[clic % testiBottone.length];
+      clic++;
+    });
+  </script>
+</body>
+</html>
