@@ -19,4 +19,10 @@ const EDIZIONI = [
     vincitore: "Betto",
     nota: "Il regno di Edo dura un'edizione sola. Betto ringrazia.",
   },
+  {
+    numero: 3,
+    data: "",
+    vincitore: "Edo",
+    nota: "Edo si riprende lo scettro: primo nella storia a quota due titoli. Preparatevi a sentirlo.",
+  },
 ];
