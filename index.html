@@ -270,6 +270,41 @@
     .club p { margin: 0; }
     .club .regola { font-size: 14px; opacity: 0.7; margin-top: 8px; }
 
+    /* ---------- SPONSOR ---------- */
+    .hero .pillola-sponsor {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 6px 16px;
+      background: var(--carta);
+      color: var(--inchiostro);
+      border: 3px solid var(--inchiostro);
+      border-radius: 999px;
+      box-shadow: 3px 3px 0 var(--inchiostro);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+    }
+    .sponsor {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 28px;
+    }
+    .sponsor .polsini { flex: 0 0 200px; width: 200px; height: auto; }
+    .sponsor h3 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 6vw, 44px);
+      line-height: 1.1;
+      color: var(--rosso);
+      text-shadow: 2px 2px 0 var(--inchiostro);
+    }
+    .sponsor p { margin: 0 0 12px; font-size: 17px; }
+    .sponsor .clausola { font-size: 14px; font-style: italic; opacity: 0.8; margin: 16px 0 0; }
+    @media (max-width: 640px) {
+      .sponsor { flex-direction: column; text-align: center; padding: 24px 20px; }
+      .sponsor .polsini { flex-basis: auto; }
+    }
+
     footer {
       text-align: center;
       color: white;
@@ -297,6 +332,7 @@
     <div class="palla">🎾</div>
     <h1>Albo d'Oro</h1>
     <p class="sub">Torneo di Padel dei 5 · dove l'amicizia finisce a ogni cambio squadra</p>
+    <a class="pillola-sponsor" href="#sponsor">💛 Polsini gentilmente offerti da Federica</a>
   </header>
 
   <main>
@@ -333,9 +369,38 @@
       </div>
     </section>
 
+    <section id="sponsor">
+      <h2 class="titolo-sezione">🤝 Sponsor ufficiale</h2>
+      <div class="card sponsor">
+        <svg class="polsini" viewBox="0 0 200 150" aria-hidden="true">
+          <g stroke="#14213d" stroke-width="4" stroke-linejoin="round">
+            <g transform="rotate(-10 60 75)">
+              <path d="M18 40v66c0 9 18 16 40 16s40-7 40-16V40" fill="#e4ff3a"/>
+              <path d="M18 64c0 9 18 16 40 16s40-7 40-16v16c0 9-18 16-40 16s-40-7-40-16z" fill="#fffdf5"/>
+              <ellipse cx="58" cy="40" rx="40" ry="16" fill="#e4ff3a"/>
+              <ellipse cx="58" cy="40" rx="27" ry="8" fill="#14213d"/>
+            </g>
+            <g transform="rotate(10 142 80)">
+              <path d="M102 46v66c0 9 18 16 40 16s40-7 40-16V46" fill="#ff5d5d"/>
+              <path d="M102 70c0 9 18 16 40 16s40-7 40-16v16c0 9-18 16-40 16s-40-7-40-16z" fill="#fffdf5"/>
+              <ellipse cx="142" cy="46" rx="40" ry="16" fill="#ff5d5d"/>
+              <ellipse cx="142" cy="46" rx="27" ry="8" fill="#14213d"/>
+            </g>
+          </g>
+        </svg>
+        <div>
+          <h3>Federica</h3>
+          <p>Ha regalato i polsini a tutti e cinque. Da allora sembriamo quasi giocatori veri, almeno dal gomito in giù.</p>
+          <p>È anche la ragazza di Edo, che guarda caso ha già vinto più di una volta. La commissione sta indagando su di lui. Lei è fuori discussione.</p>
+          <button class="bottone" id="grazie">💛 Grazie Federica!</button>
+          <p class="clausola">Il contratto prevede che il sudore sia a carico degli atleti.</p>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <p id="aggiornato"></p>
-      <p>Ogni riferimento a fatti o persone è puramente voluto.</p>
+      <p>Ogni riferimento a fatti o persone è puramente voluto. Tranne Federica: di lei parliamo solo bene.</p>
     </footer>
   </main>
 
@@ -353,6 +418,8 @@
       "Fortissimo… nel riscaldamento.",
       "La racchetta è nuova. Il risultato no.",
       "Il suo momento arriverà. Forse.",
+      "I polsini di Federica gli stanno benissimo. Fine delle note positive.",
+      "Polsini nuovi, rovescio di sempre.",
     ];
     const SFOTTO_VINCENTE = [
       "Ha già iniziato a tirarsela.",
@@ -362,6 +429,7 @@
       "Ormai parla di sé in terza persona.",
       "Fortuna? Lui dice \"talento\".",
       "Ha chiesto di essere chiamato \"Campione\". Gli diciamo di no.",
+      "Merito suo o dei polsini di Federica? Dibattito aperto.",
     ];
     const SFOTTO_CAMPIONE = [
       "Gode del suo regno. Finché dura.",
@@ -374,6 +442,15 @@
       "Ha bisogno di una bacheca più grande.",
       "Dinastia in corso. Ribellatevi.",
     ];
+
+    // battute riservate a una persona, si aggiungono a quelle generiche
+    const SFOTTO_PERSONALI = {
+      Edo: [
+        "Sta con lo sponsor. Nessun conflitto d'interessi, dice lui.",
+        "Il miglior acquisto della sua carriera resta Federica.",
+        "Lo sponsor ha portato i polsini. Lui ha portato sé stesso.",
+      ],
+    };
 
     const COLORI = ["#ff5d5d", "#2bb673", "#ff9f1c", "#8e5cf7", "#00a6d6", "#e94f9c", "#5c6bc0"];
 
@@ -396,10 +473,12 @@
 
     function fraseFor(nome) {
       const v = vittorie[nome];
-      if (v === 0) return caso(SFOTTO_ZERO);
-      if (ultima && ultima.vincitore === nome) return caso(SFOTTO_CAMPIONE.concat(v >= 3 ? SFOTTO_DOMINATORE : []));
-      if (v >= 3 && v === maxVittorie) return caso(SFOTTO_DOMINATORE);
-      return caso(SFOTTO_VINCENTE);
+      let frasi;
+      if (v === 0) frasi = SFOTTO_ZERO;
+      else if (ultima && ultima.vincitore === nome) frasi = SFOTTO_CAMPIONE.concat(v >= 3 ? SFOTTO_DOMINATORE : []);
+      else if (v >= 3 && v === maxVittorie) frasi = SFOTTO_DOMINATORE;
+      else frasi = SFOTTO_VINCENTE;
+      return caso(frasi.concat(SFOTTO_PERSONALI[nome] || []));
     }
 
     // ---------- campione in carica ----------
@@ -528,7 +607,7 @@
     addEventListener("resize", ridimensiona);
     ridimensiona();
 
-    function lanciaCoriandoli() {
+    function lanciaCoriandoli(emoji = "🎾") {
       const colori = ["#e4ff3a", "#ffc533", "#ff5d5d", "#2bb673", "#ffffff", "#00a6d6"];
       for (let i = 0; i < 180; i++) {
         pezzi.push({
@@ -540,7 +619,7 @@
           rot: Math.random() * Math.PI,
           vr: (Math.random() - 0.5) * 0.3,
           colore: caso(colori),
-          palla: Math.random() < 0.08,
+          emoji: Math.random() < 0.08 ? emoji : null,
         });
       }
       if (!animando) { animando = true; requestAnimationFrame(anima); }
@@ -553,9 +632,9 @@
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
-        if (p.palla) {
+        if (p.emoji) {
           ctx.font = "22px serif";
-          ctx.fillText("🎾", -11, 8);
+          ctx.fillText(p.emoji, -11, 8);
         } else {
           ctx.fillStyle = p.colore;
           ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2);
@@ -580,6 +659,8 @@
       bottone.textContent = testiBottone[clic % testiBottone.length];
       clic++;
     });
+
+    document.getElementById("grazie").addEventListener("click", () => lanciaCoriandoli("💛"));
   </script>
 </body>
 </html>
